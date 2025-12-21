@@ -3,6 +3,7 @@ module Authenticable
     return @current_user if @current_user
 
     token = request.headers["Authorization"]&.split&.last
+
     return nil unless token
 
     decoded = decode_token

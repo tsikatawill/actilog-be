@@ -3,9 +3,10 @@ class Api::V1::Auth::SessionsController < ApplicationController
     @user = User.find_by(email: user_params[:email])
 
     if @user&.authenticate(user_params[:password])
+
       render json: { id: @user.id, token: JsonWebToken.encode(user_id: @user.id), email: @user.email }, status: :created
     else
-      head :unauthorized
+      render json: { message: "Incorrect credentials" }, status: :unauthorized
     end
   end
 
